@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Bliss Brooklyn — Where Urban Meets Serene</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D4A8;
+    --gold-dark: #8B6E3A;
+    --ink: #1A1612;
+    --ink-mid: #3D3226;
+    --cream: #F7F2EA;
+    --cream-dark: #EDE5D4;
+    --warm-white: #FDFAF5;
+    --slate: #6B6158;
+    --accent: #D4885A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--warm-white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── CURSOR ─── */
+  .cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    pointer-events: none;
+  }
+  .cursor-dot {
+    width: 8px; height: 8px; background: var(--gold);
+    border-radius: 50%; transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,169,110,0.5);
+    border-radius: 50%; transform: translate(-50%, -50%);
+    transition: all 0.15s ease; margin-top: -40px; margin-left: -16px;
+  }
+  body:has(a:hover) .cursor-ring,
+  body:has(button:hover) .cursor-ring {
+    transform: translate(-50%, -50%) scale(1.8);
+    background: rgba(201,169,110,0.08);
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  .noise {
+    position: fixed; inset: 0; z-index: 1; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(26,22,18,0.92);
+    backdrop-filter: blur(20px);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; letter-spacing: 0.3em;
+    color: var(--gold); text-decoration: none; text-transform: uppercase;
+  }
+  .nav-logo span { font-style: italic; color: var(--warm-white); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(253,250,245,0.7); text-decoration: none;
+    transition: color 0.3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 100%;
+    height: 1px; background: var(--gold); transition: right 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { right: 0; }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold) !important; padding: 0.6rem 1.5rem;
+    font-size: 0.7rem !important; letter-spacing: 0.25em;
+    cursor: none; transition: all 0.3s ease !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--ink) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1A1612 0%, #2D2118 40%, #1A1612 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.07;
+    background-image:
+      linear-gradient(var(--gold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridScroll 20s linear infinite;
+  }
+  @keyframes gridScroll {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(80px, 80px); }
+  }
+
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .hero-orb-1 {
+    width: 600px; height: 600px; top: -200px; right: -100px;
+    background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+    animation-delay: 0s;
+  }
+  .hero-orb-2 {
+    width: 400px; height: 400px; bottom: -100px; left: -50px;
+    background: radial-gradient(circle, rgba(212,136,90,0.1) 0%, transparent 70%);
+    animation-delay: -3s;
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(20px, -30px) scale(1.05); }
+    66% { transform: translate(-15px, 20px) scale(0.97); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2; text-align: center;
+    max-width: 900px; padding: 0 2rem;
+  }
+  .hero-tag {
+    display: inline-block; font-size: 0.65rem; letter-spacing: 0.4em;
+    text-transform: uppercase; color: var(--gold);
+    border: 1px solid rgba(201,169,110,0.3); padding: 0.4rem 1.2rem;
+    margin-bottom: 2.5rem;
+    animation: fadeInUp 1s ease 0.3s both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 300; line-height: 0.9;
+    letter-spacing: -0.02em;
+    animation: fadeInUp 1s ease 0.5s both;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(253,250,245,0.5); margin-top: 2rem;
+    animation: fadeInUp 1s ease 0.7s both;
+  }
+  .hero-sub span { color: var(--gold-light); }
+  .hero-btns {
+    display: flex; gap: 1.5rem; justify-content: center; margin-top: 3rem;
+    animation: fadeInUp 1s ease 0.9s both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--ink);
+    border: none; padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: none; text-decoration: none;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold-dark); transform: translateX(-101%);
+    transition: transform 0.3s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-outline {
+    background: transparent; color: var(--warm-white);
+    border: 1px solid rgba(253,250,245,0.3); padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: none; text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fadeInUp 1s ease 1.2s both;
+  }
+  .hero-scroll span { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(253,250,245,0.4); }
+  .scroll-line {
+    width: 1px; height: 60px; background: linear-gradient(var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--gold); padding: 1.5rem 4rem;
+    display: flex; justify-content: space-around; align-items: center;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--ink); line-height: 1;
+  }
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-mid); margin-top: 0.3rem; }
+  .stat-div { width: 1px; height: 40px; background: rgba(26,22,18,0.2); }
+
+  /* ─── SECTIONS ─── */
+  section { position: relative; z-index: 2; }
+
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    padding: 8rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-visual {
+    position: relative; height: 500px;
+  }
+  .about-card {
+    position: absolute; border: 1px solid rgba(201,169,110,0.2);
+    background: rgba(201,169,110,0.03); overflow: hidden;
+    transition: transform 0.6s ease;
+  }
+  .about-card-main {
+    width: 70%; height: 380px; top: 0; left: 0;
+    background: linear-gradient(135deg, #2D2118, #1A1612);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; color: rgba(201,169,110,0.15);
+  }
+  .about-card-accent {
+    width: 55%; height: 200px; bottom: 0; right: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(212,136,90,0.05));
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .about-card-accent p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.3rem; line-height: 1.6;
+    color: var(--gold-light);
+    text-align: center;
+  }
+  .about-badge {
+    position: absolute; top: 50%; right: -20px; transform: translateY(-50%);
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--gold); color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .about-badge strong { font-size: 1.6rem; font-weight: 400; line-height: 1; }
+  .about-badge span { font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.15;
+    margin: 1.5rem 0;
+  }
+  .about-text h2 em { font-style: italic; color: var(--gold); }
+  .about-text p {
+    font-size: 0.95rem; line-height: 1.9; color: rgba(253,250,245,0.65);
+    margin-bottom: 1.5rem;
+  }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem;
+  }
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 1rem; border: 1px solid rgba(201,169,110,0.1);
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .feature-item:hover {
+    border-color: rgba(201,169,110,0.3);
+    background: rgba(201,169,110,0.04);
+  }
+  .feature-icon {
+    font-size: 1.4rem; line-height: 1; color: var(--gold); flex-shrink: 0;
+  }
+  .feature-text h4 { font-size: 0.8rem; letter-spacing: 0.05em; margin-bottom: 0.2rem; font-weight: 500; }
+  .feature-text p { font-size: 0.72rem; color: rgba(253,250,245,0.5); line-height: 1.5; }
+
+  /* ─── ROOMS ─── */
+  #rooms { padding: 6rem 4rem; }
+  .rooms-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .rooms-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300;
+  }
+  .rooms-header h2 em { font-style: italic; color: var(--gold); }
+  .rooms-header p {
+    max-width: 350px; font-size: 0.85rem; line-height: 1.8;
+    color: rgba(253,250,245,0.55); text-align: right;
+  }
+  .rooms-grid {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: 280px 280px; gap: 1.5rem;
+  }
+  .room-card {
+    position: relative; overflow: hidden; cursor: none;
+    border: 1px solid rgba(201,169,110,0.1);
+    transition: border-color 0.4s ease;
+  }
+  .room-card:hover { border-color: rgba(201,169,110,0.4); }
+  .room-card-main { grid-row: 1 / 3; }
+  .room-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .room-card:hover .room-bg { transform: scale(1.05); }
+  .room-bg-1 { background: linear-gradient(160deg, #2D2118 0%, #1a1612 40%, #2a1e14 100%); }
+  .room-bg-2 { background: linear-gradient(160deg, #1e2320 0%, #131a16 60%, #1a1e1b 100%); }
+  .room-bg-3 { background: linear-gradient(160deg, #1e1a2a 0%, #141219 60%, #1e1a2a 100%); }
+  .room-bg-4 { background: linear-gradient(160deg, #2a1e14 0%, #1e1612 60%, #241a10 100%); }
+
+  .room-pattern {
+    position: absolute; inset: 0; opacity: 0.06;
+  }
+  .room-pattern-geo {
+    background-image: repeating-linear-gradient(
+      45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 20px
+    );
+  }
+  .room-pattern-lines {
+    background-image: repeating-linear-gradient(
+      0deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 30px
+    );
+  }
+
+  .room-deco {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem; font-weight: 300; color: rgba(201,169,110,0.08);
+    letter-spacing: -0.05em; pointer-events: none;
+    transition: transform 0.6s ease, color 0.6s ease;
+  }
+  .room-card:hover .room-deco { transform: translate(-50%, -50%) scale(1.1); color: rgba(201,169,110,0.12); }
+
+  .room-info {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem;
+    background: linear-gradient(transparent, rgba(26,22,18,0.9));
+  }
+  .room-type { font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; margin-bottom: 0.75rem;
+  }
+  .room-card-main .room-name { font-size: 2.2rem; }
+  .room-meta { display: flex; align-items: center; justify-content: space-between; }
+  .room-price { color: var(--gold); }
+  .room-price strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300;
+  }
+  .room-price span { font-size: 0.7rem; color: rgba(253,250,245,0.5); margin-left: 0.3rem; }
+  .room-arrow {
+    width: 36px; height: 36px; border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+  .room-card:hover .room-arrow {
+    background: var(--gold); color: var(--ink); transform: rotate(45deg);
+  }
+
+  /* ─── AMENITIES ─── */
+  #amenities {
+    padding: 8rem 4rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(201,169,110,0.03) 50%, transparent 100%);
+  }
+  .amenities-header { text-align: center; margin-bottom: 5rem; }
+  .amenities-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; margin: 1.5rem 0 1rem;
+  }
+  .amenities-header h2 em { font-style: italic; color: var(--gold); }
+  .amenities-header p { font-size: 0.9rem; color: rgba(253,250,245,0.5); max-width: 500px; margin: 0 auto; line-height: 1.8; }
+  .amenities-wheel {
+    position: relative; width: 500px; height: 500px; margin: 0 auto;
+  }
+  .amenity-hub {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 120px; height: 120px; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    text-align: center; line-height: 1.4; z-index: 2;
+    background: var(--ink);
+  }
+  .amenity-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.1);
+    animation: ringRotate 20s linear infinite;
+  }
+  .amenity-ring-2 {
+    inset: 40px; border-color: rgba(201,169,110,0.07);
+    animation-direction: reverse; animation-duration: 30s;
+  }
+  @keyframes ringRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .amenity-dot {
+    position: absolute; top: 50%; left: 50%;
+    transform-origin: 0 0;
+  }
+  .amenity-item {
+    position: absolute; width: 90px; height: 90px;
+    border: 1px solid rgba(201,169,110,0.15);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 0.5rem;
+    transition: all 0.3s ease; cursor: default;
+    background: rgba(26,22,18,0.9);
+    transform: translate(-50%, -50%);
+  }
+  .amenity-item:hover {
+    border-color: var(--gold);
+    background: rgba(201,169,110,0.08);
+  }
+  .amenity-item .icon { font-size: 1.4rem; }
+  .amenity-item .label { font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(253,250,245,0.6); line-height: 1.3; }
+
+  /* ─── LOCATION ─── */
+  #location { padding: 8rem 4rem; }
+  .location-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .location-text .section-label { margin-bottom: 1.5rem; }
+  .location-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 300; margin-bottom: 1.5rem;
+  }
+  .location-text h2 em { font-style: italic; color: var(--gold); }
+  .location-text p {
+    font-size: 0.9rem; line-height: 1.9;
+    color: rgba(253,250,245,0.6); margin-bottom: 2rem;
+  }
+  .location-details { display: flex; flex-direction: column; gap: 1rem; }
+  .location-detail {
+    display: flex; align-items: center; gap: 1.25rem;
+    padding: 1rem 1.25rem; border: 1px solid rgba(201,169,110,0.1);
+    transition: border-color 0.3s;
+  }
+  .location-detail:hover { border-color: rgba(201,169,110,0.3); }
+  .location-detail-icon {
+    width: 40px; height: 40px; border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: var(--gold); flex-shrink: 0;
+  }
+  .location-detail-text h4 { font-size: 0.8rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .location-detail-text p { font-size: 0.75rem; color: rgba(253,250,245,0.5); }
+  .location-map {
+    position: relative; height: 480px;
+    border: 1px solid rgba(201,169,110,0.15);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .map-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1e1b, #1e1a14);
+  }
+  .map-grid-h, .map-grid-v {
+    position: absolute; pointer-events: none;
+  }
+  .map-grid-lines {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image:
+      linear-gradient(var(--gold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .map-streets {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,169,110,0.12) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(201,169,110,0.12) 2px, transparent 2px),
+      linear-gradient(rgba(201,169,110,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.06) 1px, transparent 1px);
+    background-size: 150px 150px, 150px 150px, 50px 50px, 50px 50px;
+    background-position: 0 0, 0 0, 75px 75px, 75px 75px;
+  }
+  .map-pin {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 3;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .map-pin-dot {
+    width: 18px; height: 18px; border-radius: 50%; background: var(--gold);
+    box-shadow: 0 0 0 6px rgba(201,169,110,0.2), 0 0 0 14px rgba(201,169,110,0.08);
+    animation: pinPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pinPulse {
+    0%, 100% { box-shadow: 0 0 0 6px rgba(201,169,110,0.2), 0 0 0 14px rgba(201,169,110,0.06); }
+    50% { box-shadow: 0 0 0 10px rgba(201,169,110,0.15), 0 0 0 22px rgba(201,169,110,0.04); }
+  }
+  .map-pin-label {
+    background: var(--ink); border: 1px solid var(--gold);
+    padding: 0.5rem 1rem; margin-top: 0.75rem; white-space: nowrap;
+  }
+  .map-pin-label strong { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em; }
+  .map-pin-label p { font-size: 0.6rem; color: rgba(253,250,245,0.5); margin-top: 0.1rem; }
+  .map-blocks {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .map-block {
+    position: absolute; background: rgba(201,169,110,0.04);
+    border: 1px solid rgba(201,169,110,0.08);
+  }
+
+  /* ─── REVIEWS ─── */
+  #reviews { padding: 8rem 4rem; }
+  .reviews-header { text-align: center; margin-bottom: 5rem; }
+  .reviews-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; margin: 1.5rem 0 0.5rem;
+  }
+  .reviews-header h2 em { font-style: italic; color: var(--gold); }
+  .rating-display {
+    display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin: 1.5rem 0;
+  }
+  .rating-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 300; color: var(--gold); line-height: 1;
+  }
+  .rating-stars { display: flex; gap: 0.3rem; }
+  .star { color: var(--gold); font-size: 1.2rem; }
+  .star.half { opacity: 0.5; }
+  .rating-count { font-size: 0.8rem; color: rgba(253,250,245,0.5); }
+  .reviews-marquee {
+    overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  }
+  .reviews-track {
+    display: flex; gap: 1.5rem;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  .reviews-track:hover { animation-play-state: paused; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .review-card {
+    flex-shrink: 0; width: 320px; padding: 2rem;
+    border: 1px solid rgba(201,169,110,0.15);
+    background: rgba(255,255,255,0.02);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .review-card:hover { border-color: rgba(201,169,110,0.35); background: rgba(201,169,110,0.04); }
+  .review-stars { display: flex; gap: 0.2rem; margin-bottom: 1rem; color: var(--gold); font-size: 0.85rem; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.05rem; line-height: 1.7;
+    color: rgba(253,250,245,0.8); margin-bottom: 1.5rem;
+  }
+  .review-author { display: flex; align-items: center; gap: 0.75rem; }
+  .review-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; color: var(--gold); font-weight: 500;
+  }
+  .review-author-info h5 { font-size: 0.8rem; font-weight: 500; }
+  .review-author-info p { font-size: 0.7rem; color: rgba(253,250,245,0.4); margin-top: 0.1rem; }
+
+  /* ─── BOOKING ─── */
+  #booking {
+    padding: 8rem 4rem; position: relative; overflow: hidden;
+  }
+  .booking-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.05) 0%, transparent 60%);
+  }
+  .booking-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .booking-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 300; margin: 1.5rem 0 1.5rem;
+  }
+  .booking-text h2 em { font-style: italic; color: var(--gold); display: block; }
+  .booking-text p { font-size: 0.9rem; line-height: 1.9; color: rgba(253,250,245,0.6); margin-bottom: 1.5rem; }
+  .booking-tel {
+    display: flex; align-items: center; gap: 1rem; margin-top: 2rem;
+  }
+  .booking-tel-icon {
+    width: 48px; height: 48px; border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem;
+  }
+  .booking-tel-info span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(253,250,245,0.4); display: block; margin-bottom: 0.25rem; }
+  .booking-tel-info a { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; color: var(--warm-white); text-decoration: none; }
+  .booking-form {
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(201,169,110,0.15); padding: 2.5rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
+  .form-group input, .form-group select {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(201,169,110,0.15);
+    padding: 0.85rem 1rem; color: var(--warm-white); font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; outline: none; cursor: none;
+    transition: border-color 0.3s ease;
+    -webkit-appearance: none; appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: rgba(201,169,110,0.5); }
+  .form-group select option { background: var(--ink); color: var(--warm-white); }
+  .form-submit {
+    width: 100%; margin-top: 1.5rem;
+    background: var(--gold); color: var(--ink); border: none;
+    padding: 1.1rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    cursor: none; position: relative; overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .form-submit:hover { background: var(--gold-dark); color: var(--cream); }
+  .form-note { font-size: 0.7rem; color: rgba(253,250,245,0.35); margin-top: 1rem; text-align: center; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 5rem 4rem 3rem;
+    border-top: 1px solid rgba(201,169,110,0.12);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.8rem; display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(253,250,245,0.45); line-height: 1.9; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-col ul a {
+    font-size: 0.85rem; color: rgba(253,250,245,0.5); text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2rem; border-top: 1px solid rgba(201,169,110,0.08);
+    font-size: 0.75rem; color: rgba(253,250,245,0.3);
+  }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* ─── UTILS ─── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── PARALLAX LINES ─── */
+  .parallax-line {
+    position: absolute; background: linear-gradient(90deg, transparent, rgba(201,169,110,0.15), transparent);
+    height: 1px; pointer-events: none;
+  }
+
+  /* Check-in/out times badge */
+  .times-grid {
+    display: flex; gap: 2rem; margin-top: 2rem;
+  }
+  .time-badge {
+    flex: 1; padding: 1.25rem; border: 1px solid rgba(201,169,110,0.15);
+    background: rgba(201,169,110,0.03);
+  }
+  .time-badge .time-label { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .time-badge .time-val { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; }
+
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor">
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+</div>
+
+<!-- Noise -->
+<div class="noise"></div>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Bliss <span>Brooklyn</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Est. Brooklyn, New York</div>
+    <h1 class="hero-title">
+      Hotel<br><em>Bliss</em>
+    </h1>
+    <p class="hero-sub">2330 Linden Blvd · <span>Brooklyn, NY 11208</span></p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary"><span>Book Your Stay</span></a>
+      <a href="#about" class="btn-outline">Discover More</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">474</div>
+    <div class="stat-label">Guest Reviews</div>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item">
+    <div class="stat-num">3.8</div>
+    <div class="stat-label">Rating Score</div>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item">
+    <div class="stat-num">15:00</div>
+    <div class="stat-label">Check-in Time</div>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item">
+    <div class="stat-num">11:00</div>
+    <div class="stat-label">Check-out Time</div>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item">
+    <div class="stat-num">Free</div>
+    <div class="stat-label">Cancellation</div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-card about-card-main">
+      ✦
+    </div>
+    <div class="about-card about-card-accent">
+      <p>"Where the pulse of Brooklyn meets the peace of true rest."</p>
+    </div>
+    <div class="about-badge">
+      <strong>★</strong>
+      <span>2 Star</span>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <div class="section-label">Our Story</div>
+    <h2>A Brooklyn <em>Sanctuary</em> for Every Traveler</h2>
+    <p>Nestled in the vibrant heart of Brooklyn at 2330 Linden Boulevard, Hotel Bliss offers a genuine New York experience without the Manhattan price tag. We believe every traveler deserves comfort, convenience, and character.</p>
+    <p>From free high-speed Wi-Fi to complimentary on-site parking — rare luxuries in New York City — we've thought of everything to make your stay seamless.</p>
+    <div class="times-grid">
+      <div class="time-badge">
+        <div class="time-label">Check-in</div>
+        <div class="time-val">15:00</div>
+      </div>
+      <div class="time-badge">
+        <div class="time-label">Check-out</div>
+        <div class="time-val">11:00</div>
+      </div>
+    </div>
+    <div class="about-features">
+      <div class="feature-item">
+        <div class="feature-icon">📶</div>
+        <div class="feature-text"><h4>Free Wi-Fi</h4><p>High-speed throughout the property</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🚗</div>
+        <div class="feature-text"><h4>Free Parking</h4><p>On-site complimentary parking</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">♿</div>
+        <div class="feature-text"><h4>Accessible</h4><p>Fully ADA compliant facilities</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🐾</div>
+        <div class="feature-text"><h4>Pet Friendly</h4><p>Your furry friends welcome</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ROOMS ── -->
+<section id="rooms">
+  <div class="rooms-header reveal">
+    <div>
+      <div class="section-label">Accommodations</div>
+      <h2>Our <em>Rooms</em></h2>
+    </div>
+    <p>Each space is thoughtfully designed to give you rest, privacy, and a genuine Brooklyn atmosphere to call home.</p>
+  </div>
+  <div class="rooms-grid reveal">
+    <div class="room-card room-card-main">
+      <div class="room-bg room-bg-1"></div>
+      <div class="room-pattern room-pattern-geo"></div>
+      <div class="room-deco">I</div>
+      <div class="room-info">
+        <div class="room-type">Signature Suite</div>
+        <div class="room-name">The Bliss Suite</div>
+        <div class="room-meta">
+          <div class="room-price"><strong>R$875</strong><span>/night</span></div>
+          <div class="room-arrow">↗</div>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-bg room-bg-2"></div>
+      <div class="room-pattern room-pattern-lines"></div>
+      <div class="room-deco" style="font-size:5rem">II</div>
+      <div class="room-info">
+        <div class="room-type">Deluxe</div>
+        <div class="room-name">Garden View</div>
+        <div class="room-meta">
+          <div class="room-price"><strong>R$720</strong><span>/night</span></div>
+          <div class="room-arrow">↗</div>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-bg room-bg-3"></div>
+      <div class="room-pattern room-pattern-geo"></div>
+      <div class="room-deco" style="font-size:5rem">III</div>
+      <div class="room-info">
+        <div class="room-type">Standard</div>
+        <div class="room-name">City Room</div>
+        <div class="room-meta">
+          <div class="room-price"><strong>R$580</strong><span>/night</span></div>
+          <div class="room-arrow">↗</div>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-bg room-bg-4"></div>
+      <div class="room-pattern room-pattern-lines"></div>
+      <div class="room-deco" style="font-size:5rem">IV</div>
+      <div class="room-info">
+        <div class="room-type">Classic</div>
+        <div class="room-name">Queen Room</div>
+        <div class="room-meta">
+          <div class="room-price"><strong>R$495</strong><span>/night</span></div>
+          <div class="room-arrow">↗</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AMENITIES ── -->
+<section id="amenities">
+  <div class="amenities-header reveal">
+    <div class="section-label" style="justify-content:center"><span></span>What We Offer</div>
+    <h2>Every <em>Comfort</em> Considered</h2>
+    <p>Hotel Bliss is equipped with all the essentials — and a few unexpected delights — to make your Brooklyn stay truly memorable.</p>
+  </div>
+  <div class="amenities-wheel reveal" id="wheelWrap">
+    <div class="amenity-ring"></div>
+    <div class="amenity-ring amenity-ring-2"></div>
+    <div class="amenity-hub">Hotel<br>Bliss<br>★</div>
+    <!-- Items positioned by JS -->
+  </div>
+</section>
+
+<!-- ── LOCATION ── -->
+<section id="location">
+  <div class="location-inner">
+    <div class="location-map reveal">
+      <div class="map-bg"></div>
+      <div class="map-grid-lines"></div>
+      <div class="map-streets"></div>
+      <!-- Decorative blocks -->
+      <div class="map-block" style="width:80px;height:50px;top:80px;left:60px"></div>
+      <div class="map-block" style="width:60px;height:70px;top:80px;left:160px"></div>
+      <div class="map-block" style="width:90px;height:45px;top:150px;left:60px"></div>
+      <div class="map-block" style="width:55px;height:55px;top:280px;left:280px"></div>
+      <div class="map-block" style="width:70px;height:40px;top:320px;left:360px"></div>
+      <div class="map-block" style="width:80px;height:60px;bottom:80px;right:60px"></div>
+      <div class="map-block" style="width:50px;height:80px;bottom:80px;right:160px"></div>
+      <div class="map-pin">
+        <div class="map-pin-dot"></div>
+        <div class="map-pin-label">
+          <strong>Hotel Bliss Brooklyn</strong>
+          <p>2330 Linden Blvd, NY 11208</p>
+        </div>
+      </div>
+    </div>
+    <div class="location-text reveal">
+      <div class="section-label">Location</div>
+      <h2>Right in the <em>Heart of Brooklyn</em></h2>
+      <p>Situated on Linden Boulevard, Hotel Bliss puts you minutes from JFK Airport, easy subway connections to Manhattan, and the iconic culture of Brooklyn — from its brownstone-lined streets to Coney Island's timeless boardwalk.</p>
+      <div class="location-details">
+        <div class="location-detail">
+          <div class="location-detail-icon">📍</div>
+          <div class="location-detail-text">
+            <h4>Address</h4>
+            <p>2330 Linden Blvd, Brooklyn, NY 11208, USA</p>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon">✈️</div>
+          <div class="location-detail-text">
+            <h4>JFK Airport</h4>
+            <p>Approximately 8 minutes by car</p>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon">🚇</div>
+          <div class="location-detail-text">
+            <h4>Subway Access</h4>
+            <p>Direct connections to Manhattan & Queens</p>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon">📞</div>
+          <div class="location-detail-text">
+            <h4>Phone</h4>
+            <p>+1 718-272-5564</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-label" style="justify-content:center"><span></span>Guest Stories</div>
+    <h2>What Our <em>Guests</em> Say</h2>
+    <div class="rating-display">
+      <div class="rating-big">3.8</div>
+      <div>
+        <div class="rating-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          <span class="star">★</span><span class="star half">★</span>
+        </div>
+        <div class="rating-count">Based on 474 Google reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-marquee">
+    <div class="reviews-track" id="reviewsTrack">
+      <!-- Reviews injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ── -->
+<section id="booking">
+  <div class="booking-bg"></div>
+  <div class="booking-inner">
+    <div class="booking-text reveal">
+      <div class="section-label">Reservations</div>
+      <h2>Begin Your <em>Brooklyn Story</em></h2>
+      <p>Free cancellation available. Book directly for the best available rates and exclusive perks — including complimentary Wi-Fi and on-site parking.</p>
+      <p>Our team is available around the clock to ensure your reservation is perfect in every detail.</p>
+      <div class="booking-tel">
+        <div class="booking-tel-icon">📞</div>
+        <div class="booking-tel-info">
+          <span>Call us directly</span>
+          <a href="tel:+17182725564">+1 718-272-5564</a>
+        </div>
+      </div>
+    </div>
+    <div class="booking-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Check-in</label>
+          <input type="date" id="checkin">
+        </div>
+        <div class="form-group">
+          <label>Check-out</label>
+          <input type="date" id="checkout">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Guests</label>
+          <select>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Room Type</label>
+          <select>
+            <option>Bliss Suite</option>
+            <option>Garden View</option>
+            <option>City Room</option>
+            <option>Queen Room</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group" style="margin-top:1rem">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <button class="form-submit" onclick="handleBooking()">Check Availability →</button>
+      <p class="form-note">✦ Free cancellation · No payment required today</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Bliss <span>Brooklyn</span></a>
+      <p>A Brooklyn hotel offering genuine comfort, free Wi-Fi, complimentary parking, and easy access to New York City's best neighborhoods.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Free Parking</a></li>
+        <li><a href="#">Free Wi-Fi</a></li>
+        <li><a href="#">Pool Access</a></li>
+        <li><a href="#">Pet Friendly</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+17182725564">+1 718-272-5564</a></li>
+        <li><a href="https://hotelblissny.com">hotelblissny.com</a></li>
+        <li><a href="#">2330 Linden Blvd</a></li>
+        <li><a href="#">Brooklyn, NY 11208</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Hotel Bliss Brooklyn. All rights reserved.</span>
+    <span>Designed with ✦ in New York</span>
+  </div>
+</footer>
+
+<script>
+// ── Cursor ──
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px';
+  ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px';
+});
+
+// ── Navbar scroll ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Amenities wheel ──
+const amenities = [
+  { icon: '📶', label: 'Free Wi-Fi' },
+  { icon: '🚗', label: 'Free Parking' },
+  { icon: '♿', label: 'Accessible' },
+  { icon: '🏊', label: 'Pool' },
+  { icon: '❄️', label: 'A/C' },
+  { icon: '🐾', label: 'Pets OK' },
+  { icon: '📺', label: 'TV' },
+  { icon: '🍳', label: 'Kitchen' },
+];
+const wheel = document.getElementById('wheelWrap');
+const cx = 250, cy = 250, r = 185;
+amenities.forEach((a, i) => {
+  const angle = (i / amenities.length) * 2 * Math.PI - Math.PI / 2;
+  const x = cx + r * Math.cos(angle);
+  const y = cy + r * Math.sin(angle);
+  const item = document.createElement('div');
+  item.className = 'amenity-item';
+  item.style.cssText = `left:${x}px; top:${y}px;`;
+  item.innerHTML = `<span class="icon">${a.icon}</span><span class="label">${a.label}</span>`;
+  wheel.appendChild(item);
+});
+
+// ── Reviews ──
+const reviews = [
+  { stars: 5, text: "Great location near JFK. Clean rooms and the free parking saved us a lot of money. Would definitely stay again!", author: "Michael T.", info: "Verified Guest", initials: "MT" },
+  { stars: 4, text: "Good value for Brooklyn. The staff was friendly and check-in was smooth. Free Wi-Fi worked perfectly throughout our stay.", author: "Sarah K.", info: "Business Traveler", initials: "SK" },
+  { stars: 5, text: "Perfect base for exploring New York. Easy subway access and very convenient for the airport. Rooms are comfortable.", author: "James R.", info: "Weekend Trip", initials: "JR" },
+  { stars: 4, text: "Solid hotel with great amenities for the price. Parking in NYC is almost impossible to find for free — this alone is worth it!", author: "Emma L.", info: "Family Stay", initials: "EL" },
+  { stars: 3, text: "Decent place, good location. The staff was very helpful when we needed restaurant recommendations in the area.", author: "Carlos M.", info: "Solo Travel", initials: "CM" },
+  { stars: 5, text: "Really exceeded my expectations. Clean, comfortable, and the cancellation policy gave me peace of mind booking ahead.", author: "Anna P.", info: "Leisure Trip", initials: "AP" },
+  { stars: 4, text: "Good budget option in Brooklyn. Pet-friendly is a huge plus — my dog loved it too. Will come back.", author: "David W.", info: "Repeat Guest", initials: "DW" },
+  { stars: 4, text: "Very convenient for the airport shuttle. Rooms are well-maintained and the A/C works great. Recommended!", author: "Priya S.", info: "Business Stay", initials: "PS" },
+];
+const track = document.getElementById('reviewsTrack');
+[...reviews, ...reviews].forEach(r => {
+  const card = document.createElement('div');
+  card.className = 'review-card';
+  card.innerHTML = `
+    <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+    <p class="review-text">"${r.text}"</p>
+    <div class="review-author">
+      <div class="review-avatar">${r.initials}</div>
+      <div class="review-author-info"><h5>${r.author}</h5><p>${r.info}</p></div>
+    </div>`;
+  track.appendChild(card);
+});
+
+// ── Booking handler ──
+function handleBooking() {
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = '✦ Checking availability…';
+  setTimeout(() => {
+    btn.textContent = '✓ Redirecting to booking…';
+    setTimeout(() => {
+      window.open('https://hotelblissny.com', '_blank');
+      btn.textContent = 'Check Availability →';
+    }, 1200);
+  }, 1500);
+}
+
+// ── Parallax hero grid ──
+document.addEventListener('mousemove', e => {
+  const nx = (e.clientX / window.innerWidth - 0.5) * 20;
+  const ny = (e.clientY / window.innerHeight - 0.5) * 20;
+  document.querySelector('.hero-grid').style.transform = `translate(${nx}px, ${ny}px)`;
+});
+
+// ── Set default dates ──
+const today = new Date();
+const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+const fmt = d => d.toISOString().split('T')[0];
+document.getElementById('checkin').value = fmt(today);
+document.getElementById('checkout').value = fmt(tomorrow);
+</script>
+</body>
+</html>
